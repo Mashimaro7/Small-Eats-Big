@@ -10,8 +10,9 @@ public class CameraMovement : MonoBehaviour
     float yaw;
     float pitch = 20f;
 
-    void LateUpdate()
+    void FixedUpdate()
     {
+        if (!player.gameObject.activeInHierarchy) return;
         yaw += Input.GetAxis("Mouse X") * sensitivity;
         pitch -= Input.GetAxis("Mouse Y") * sensitivity;
         pitch = Mathf.Clamp(pitch, -10f, 80f);
@@ -21,5 +22,7 @@ public class CameraMovement : MonoBehaviour
 
         transform.position = Vector3.Lerp(transform.position, goal, 3 * Time.deltaTime);
         transform.LookAt(player);
+
+        distance = 3 * player.GetComponent<PlayerMovement>().size;
     }
 }

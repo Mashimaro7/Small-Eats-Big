@@ -1,3 +1,4 @@
+using System.IO;
 using UnityEngine;
 
 public class GroundTextureGenerator : MonoBehaviour
@@ -12,6 +13,9 @@ public class GroundTextureGenerator : MonoBehaviour
     float offsetX = 100f, offsetY = 100f;
 
     [SerializeField] float tiling = 20;
+
+
+    [SerializeField] bool saveTexture;
     private void Start()
     {
         GenerateTerrain();
@@ -58,6 +62,19 @@ public class GroundTextureGenerator : MonoBehaviour
         Renderer renderer = GetComponent<Renderer>();
         renderer.sharedMaterial.mainTexture = GetTexture();
         renderer.sharedMaterial.mainTextureScale = new Vector2(tiling, tiling);
+    }
+
+    private void OnValidate()
+    {
+        if (saveTexture) SaveTexture();
+    }
+
+    void SaveTexture()
+    {
+        saveTexture = false;
+        Texture2D texture = GetTexture();
+        byte[] bytes = texture.EncodeToPNG();
+        File.WriteAllBytes(Path.Combine(Application.dataPath, "EnemyTexture.png"), bytes);
     }
 
 }
